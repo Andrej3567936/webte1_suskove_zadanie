@@ -1,0 +1,147 @@
+{
+    "categories": [
+        { "id": "numbers", "name": "Rovnice s číslami", "icon": "1+2" },
+        { "id": "roman", "name": "Rímske číslice", "icon": "XIV" },
+        { "id": "logic", "name": "Logické úlohy", "icon": "???" }
+    ],
+    "puzzles": [
+        {
+            "id": "numbers-1",
+            "category": "numbers",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "9+3=5",
+            "solutions": ["3+3=6", "8-3=5", "9-3=6"],
+            "hint": "Riešenia sú až tri. V dvoch z nich sa z plus stane mínus."
+        },
+        {
+            "id": "numbers-2",
+            "category": "numbers",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "6-4=9",
+            "solutions": ["5+4=9"],
+            "hint": "Z mínus sa dá urobiť plus, keď cez neho položíš ďalšiu zápalku."
+        },
+        {
+            "id": "numbers-3",
+            "category": "numbers",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "5+7=2",
+            "solutions": ["9-7=2"],
+            "hint": "Zápalka z plus sa hodí do prvého čísla."
+        },
+        {
+            "id": "numbers-4",
+            "category": "numbers",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "3+4=6",
+            "solutions": ["2+4=6"],
+            "hint": "Zápalka zostane v tom istom čísle, len zmení miesto."
+        },
+        {
+            "id": "numbers-5",
+            "category": "numbers",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "8-2=1",
+            "solutions": ["9-2=7"],
+            "hint": "Jednu zápalku potrebuje výsledok. Zober ju z najväčšieho čísla."
+        },
+        {
+            "id": "roman-1",
+            "category": "roman",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": " VI+I=V ",
+            "solutions": ["IV +I=V ", " V +I=VI"],
+            "hint": "Záleží na tom, či je I pred V alebo za ním."
+        },
+        {
+            "id": "roman-2",
+            "category": "roman",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": " XI-V =IV ",
+            "solutions": [" XI-V = VI", "IX -V =IV ", " X -VI=IV ", " XI-VI= V "],
+            "hint": "Stačí presunúť jednu zápalku I. Riešení je viac."
+        },
+        {
+            "id": "roman-3",
+            "category": "roman",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "V +II=IV",
+            "solutions": ["VI-II=IV"],
+            "hint": "Z plus sa dá urobiť mínus a jedna zápalka ti zostane."
+        },
+        {
+            "id": "roman-4",
+            "category": "roman",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "VI-I=VI",
+            "solutions": ["V +I=VI"],
+            "hint": "Z mínus urob plus."
+        },
+        {
+            "id": "roman-5",
+            "category": "roman",
+            "task": "Presuň 1 zápalku tak, aby platila rovnosť.",
+            "start": "IV +IV = X",
+            "solutions": [" VI+IV = X", "IV + VI= X", " V +IV =IX", "IV + V =IX"],
+            "hint": "Jedna zo štvoriek sa môže zmeniť na šestku alebo na päťku. Riešenia sú štyri."
+        },
+        {
+            "id": "logic-1",
+            "category": "logic",
+            "task": "Presuň 2 zápalky tak, aby minca zostala mimo pohára. Pohár musí mať rovnaký tvar.",
+            "start": [[0, 0, 0], [-50, -50, 90], [50, -50, 90], [0, 50, 90]],
+            "solutions": [
+                [[50, 0, 0], [0, 50, 90], [100, 50, 90], [50, -50, 90]],
+                [[-50, 0, 0], [0, 50, 90], [-100, 50, 90], [-50, -50, 90]]
+            ],
+            "coin": [0, -50],
+            "hint": "Pohár môže skončiť hore nohami. Vodorovnú zápalku stačí posunúť o polovicu."
+        },
+        {
+            "id": "logic-2",
+            "category": "logic",
+            "task": "Presuň 1 zápalku tak, aby sa trojuholník zmenil na písmeno Z.",
+            "start": [[0, 43, 0], [25, 0, 60], [-25, 0, 120]],
+            "solutions": [
+                [[0, 43, 0], [-25, 0, 120], [-50, -43, 0]]
+            ],
+            "hint": "Spodná zápalka a jedna šikmá zostávajú na mieste. Tretiu treba otočiť do vodorovnej polohy."
+        },
+        {
+            "id": "logic-3",
+            "category": "logic",
+            "task": "Ryba pláva doľava. Presuň 3 zápalky tak, aby plávala doprava.",
+            "start": [[43, 25, 30], [129, 75, 30], [43, -25, 150], [129, -75, 150], [129, -25, 30], [215, 25, 30], [129, 25, 150], [215, -25, 150]],
+            "solutions": [
+                [[215, -75, 30], [129, -125, 30], [215, -25, 150], [129, 25, 150], [129, -25, 30], [43, -75, 30], [129, -75, 150], [43, -25, 150]],
+                [[215, 25, 30], [129, -25, 30], [215, 75, 150], [129, 125, 150], [129, 75, 30], [43, 25, 30], [129, 25, 150], [43, 75, 150]]
+            ],
+            "hint": "Nová hlava bude tam, kde je teraz chvost. Ryba sa pritom trochu posunie hore alebo dole."
+        },
+        {
+            "id": "logic-4",
+            "category": "logic",
+            "task": "Presuň 2 zápalky tak, aby z 5 štvorcov vznikli 4 rovnaké. Žiadna zápalka nesmie zostať navyše.",
+            "start": [[150, 100, 0], [150, 200, 0], [100, 150, 90], [200, 150, 90], [250, 100, 0], [250, 200, 0], [300, 150, 90], [250, 300, 0], [200, 250, 90], [300, 250, 90], [350, 200, 0], [350, 300, 0], [400, 250, 90], [350, 400, 0], [300, 350, 90], [400, 350, 90]],
+            "solutions": [
+                [[150, 100, 0], [150, 200, 0], [100, 150, 90], [200, 150, 90], [350, 100, 0], [350, 200, 0], [300, 150, 90], [400, 150, 90], [250, 200, 0], [250, 300, 0], [200, 250, 90], [300, 250, 90], [350, 300, 0], [350, 400, 0], [300, 350, 90], [400, 350, 90]]
+            ],
+            "hint": "Každá zápalka má na konci patriť len jednému štvorcu. Zober dve z vnútorného rohu schodov."
+        },
+        {
+            "id": "logic-5",
+            "category": "logic",
+            "task": "Presuň 2 zápalky tak, aby zo 4 malých trojuholníkov vznikli 3. Žiadna zápalka nesmie zostať navyše.",
+            "start": [[200, -86, 0], [175, -129, 120], [225, -129, 60], [250, -172, 0], [275, -129, 120], [300, -86, 0], [325, -129, 60], [225, -215, 120], [275, -215, 60]],
+            "solutions": [
+                [[200, -86, 0], [225, -43, 120], [175, -43, 60], [300, -86, 0], [275, -129, 120], [325, -129, 60], [250, -172, 0], [225, -215, 120], [275, -215, 60]],
+                [[300, -86, 0], [325, -43, 120], [275, -43, 60], [200, -86, 0], [175, -129, 120], [225, -129, 60], [250, -172, 0], [225, -215, 120], [275, -215, 60]],
+                [[150, -172, 0], [175, -129, 120], [125, -129, 60], [300, -86, 0], [275, -129, 120], [325, -129, 60], [250, -172, 0], [225, -215, 120], [275, -215, 60]],
+                [[200, -86, 0], [175, -129, 120], [225, -129, 60], [300, -86, 0], [275, -129, 120], [325, -129, 60], [200, -258, 0], [225, -215, 120], [175, -215, 60]],
+                [[200, -86, 0], [175, -129, 120], [225, -129, 60], [300, -86, 0], [275, -129, 120], [325, -129, 60], [300, -258, 0], [325, -215, 120], [275, -215, 60]],
+                [[200, -86, 0], [175, -129, 120], [225, -129, 60], [350, -172, 0], [375, -129, 120], [325, -129, 60], [250, -172, 0], [225, -215, 120], [275, -215, 60]]
+            ],
+            "hint": "Rozober jeden rohový trojuholník a postav ho z vonkajšej strany. Riešení je viac."
+        }
+    ]
+}

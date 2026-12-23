@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="sk" data-bs-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Škrtni! | Zápalkové hlavolamy</title>
+    <meta name="description" content="Zápalkové hlavolamy: presuň zápalky tak, aby úloha platila.">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+
+    <!-- Bootstrap je lokálne, nie z CDN: hra má ako PWA fungovať aj bez internetu -->
+    <link rel="stylesheet" href="lib/bootstrap.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <main class="container text-center">
+        <header class="hero">
+            <h1 class="title">Škrtni!</h1>
+            <p class="subtitle">Zápalkové hlavolamy <span class="crosses">×××</span></p>
+            <div class="host">
+                <!-- Náhodnú hlášku doplní app.js -->
+                <p id="bubble" class="bubble"></p>
+                <img class="mascot hero-mascot" src="img/mascot.png" alt="Žmurkajúca zápalka s plamienkovými vlasmi" width="64" height="64">
+            </div>
+        </header>
+
+        <!-- Tlačidlá kategórií sem vloží app.js podľa JSON súboru -->
+        <div id="categories" class="categories"></div>
+
+        <p id="message" class="message" role="status">Vyber si kategóriu.</p>
+
+        <section id="game" class="d-none">
+            <h2 id="task" class="task"></h2>
+
+            <!-- SVG je vektorové, pri zväčšení sa nerozmaže. Zápalky doň vkladá game.js,
+                 každá je samostatný prvok v DOM, takže má vlastné udalosti aj CSS. -->
+            <div class="position-relative">
+                <svg id="board" class="board" role="img" aria-label="Hracia plocha so zápalkami"></svg>
+                <!-- Postavička v rohu plochy, zobrazí sa len po vyriešení -->
+                <img id="winner" class="mascot winner d-none" src="img/mascot.png" alt="Zápalka ti posiela srdiečka" width="64" height="64">
+            </div>
+            <p class="help">Ťahaním zápalku presunieš, ťuknutím ju otočíš o 30°.</p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" class="btn btn-brace" id="btn-hint">Nápoveda</button>
+                <button type="button" class="btn btn-brace" id="btn-solution">Riešenie</button>
+                <button type="button" class="btn btn-brace btn-reset" id="btn-reset">Reset</button>
+                <button type="button" class="btn btn-next" id="btn-next">Ďalšia úloha</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Na poradí záleží: app.js používa funkcie z predošlých troch súborov.
+         Skripty sú na konci body, aby už prvky stránky existovali. -->
+    <script src="js/glyphs.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,339 @@
+/* Fonty sú lokálne. Každý má dva súbory: základnú latinku a rozšírenú so slovenskými znakmi.
+   Podľa unicode-range prehliadač vie, v ktorom súbore má daný znak hľadať. */
+@font-face {
+    font-family: "Press Start 2P";
+    src: url("../fonts/press-start-2p-latin-400-normal.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+0000-00FF;
+}
+
+@font-face {
+    font-family: "Press Start 2P";
+    src: url("../fonts/press-start-2p-latin-ext-400-normal.woff2") format("woff2");
+    font-display: swap;
+    unicode-range: U+0100-02BA;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+    unicode-range: U+0000-00FF;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("../fonts/jetbrains-mono-latin-ext-wght-normal.woff2") format("woff2");
+    font-weight: 100 800;
+    font-display: swap;
+    unicode-range: U+0100-02BA;
+}
+
+:root {
+    --bg: #151515;
+    --surface: #262626;
+    --border: #3a3a3a;
+    --text: #ececec;
+    --text-muted: #a8a8a8;
+    --lime: #b4ff7c;
+    --teal: #1fae8a;
+    --orange: #ff9a5c;
+    --wood: #f0cf98;
+    --match-head: #ff5a3c;
+    --pixel: "Press Start 2P", monospace;
+}
+
+body {
+    min-height: 100vh;
+    padding-bottom: 3rem;
+    background: var(--bg) url("../img/grid.svg") center top;
+    border-top: 3px solid var(--lime);
+    color: var(--text);
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* ===== ÚVOD ===== */
+
+.hero {
+    padding-top: 3rem;
+}
+
+/* clamp(minimum, ideál, maximum): nadpis rastie so šírkou okna, ale len v týchto hraniciach */
+.title {
+    margin-bottom: 1.25rem;
+    font-family: var(--pixel);
+    font-size: clamp(2rem, 11vw, 7.5rem);
+    line-height: 1.2;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+}
+
+.crosses {
+    margin-left: 0.5rem;
+    color: var(--lime);
+}
+
+/* Obrázok má len 64 x 64 px. pixelated ho pri zväčšení nerozmaže, ale nechá ostré štvorčeky. */
+.mascot {
+    image-rendering: pixelated;
+}
+
+.hero-mascot {
+    width: min(20rem, 75vw);
+    height: auto;
+}
+
+.host {
+    position: relative; /* bublina sa na počítači umiestňuje voči tomuto prvku */
+}
+
+.bubble {
+    position: relative;
+    width: fit-content; /* šírka podľa textu */
+    max-width: 17rem;
+    margin: 1.5rem auto 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--lime);
+    color: var(--bg);
+    font-weight: 700;
+}
+
+/* Špic bubliny: štvorček otočený o 45°, z ktorého trčí len roh */
+.bubble::after {
+    content: "";
+    position: absolute;
+    bottom: -0.4rem;
+    left: calc(50% - 0.5rem);
+    width: 1rem;
+    height: 1rem;
+    background-color: var(--lime);
+    transform: rotate(45deg);
+}
+
+/* Na širšej obrazovke je bublina vedľa postavičky a špic má na ľavej strane */
+@media (min-width: 768px) {
+    .bubble {
+        position: absolute;
+        top: 2rem;
+        left: calc(50% + 10rem);
+        margin: 0;
+        text-align: left;
+    }
+
+    .bubble::after {
+        bottom: 1rem;
+        left: -0.4rem;
+    }
+}
+
+/* Trieda playing je na body od výberu kategórie: úvod sa zmenší, aby bolo miesto na hru */
+.playing .hero {
+    padding-top: 1.5rem;
+}
+
+.playing .title {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.5rem, 6vw, 2.75rem);
+}
+
+.playing .host {
+    display: none;
+}
+
+/* ===== KATEGÓRIE ===== */
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 60rem;
+    margin: 0 auto 2rem;
+}
+
+.category {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    background-color: var(--surface);
+    color: var(--text);
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.category-icon {
+    color: var(--lime);
+    font-family: var(--pixel);
+}
+
+.category:hover,
+.category.active {
+    border-color: var(--lime);
+}
+
+.playing .categories {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin: 1.5rem auto;
+}
+
+.playing .category {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+}
+
+.playing .category-icon {
+    display: none;
+}
+
+.playing .category.active {
+    background-color: var(--lime);
+    color: var(--bg);
+}
+
+/* ===== HRA ===== */
+
+.message {
+    color: var(--text-muted);
+}
+
+.message.success {
+    color: var(--lime);
+}
+
+.task {
+    max-width: 45rem;
+    margin: 0 auto 1.25rem;
+    font-size: 1.15rem;
+    line-height: 1.5;
+}
+
+/* Hracia plocha: šírka podľa stránky, výšku si SVG dopočíta z pomeru strán viewBox.
+   Preto sa so stránkou zmenšujú aj zápalky a netreba na to žiadne media query. */
+.board {
+    display: block;
+    width: 100%;
+    max-height: 55vh;
+    border: 1px solid var(--border);
+    background-color: #1b1b1b;
+    /* Prvé pozadie sú opakované bodky, druhé tyrkysová žiara odspodu */
+    background-image:
+        radial-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1.5px),
+        radial-gradient(ellipse at 50% 110%, rgba(31, 174, 138, 0.5), transparent 65%);
+    background-size: 20px 20px, 100% 100%;
+    /* Prst na ploche ťahá zápalku a neposúva stránku. Bez toho by mobil začal
+       scrollovať a naše ťahanie by prerušil udalosťou pointercancel. */
+    touch-action: none;
+}
+
+.winner {
+    position: absolute;
+    right: 0.5rem;
+    bottom: 1px;
+    width: min(5rem, 12vw); /* na mobile menšia, aby nezakryla zápalky */
+    height: auto;
+    pointer-events: none; /* cez postavičku sa dá kliknúť na plochu */
+}
+
+.help {
+    margin: 0.75rem 0 1.25rem;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* JS mení len transform. Vďaka transition sa zápalka na nové miesto plynulo presunie,
+   to využíva otočenie, prichytenie aj zobrazenie riešenia. */
+.match {
+    cursor: grab;
+    transition: transform 0.3s;
+}
+
+/* Počas ťahania bez animácie, inak by zápalka za prstom meškala */
+.match.dragging {
+    cursor: grabbing;
+    transition: none;
+}
+
+.match-stick {
+    fill: var(--wood);
+}
+
+.match-head {
+    fill: var(--match-head);
+}
+
+/* Neviditeľná väčšia plocha, aby sa tenká zápalka dala chytiť prstom */
+.match-touch {
+    fill: transparent;
+}
+
+.coin {
+    fill: var(--lime);
+}
+
+/* ===== TLAČIDLÁ ===== */
+
+.btn {
+    border-radius: 0;
+    text-transform: uppercase;
+}
+
+/* Zložené zátvorky sú len ozdoba, preto sú v CSS a nie v texte tlačidla */
+.btn-brace {
+    --bs-btn-color: var(--lime);
+    --bs-btn-hover-color: var(--bg);
+    --bs-btn-hover-bg: var(--lime);
+    --bs-btn-active-color: var(--bg);
+    --bs-btn-active-bg: var(--lime);
+}
+
+.btn-brace::before {
+    content: "{";
+}
+
+.btn-brace::after {
+    content: "}";
+}
+
+.btn-reset {
+    --bs-btn-color: var(--orange);
+    --bs-btn-hover-bg: var(--orange);
+    --bs-btn-active-bg: var(--orange);
+}
+
+.btn-next {
+    --bs-btn-color: var(--bg);
+    --bs-btn-bg: var(--lime);
+    --bs-btn-font-weight: 700;
+    --bs-btn-hover-color: var(--bg);
+    --bs-btn-hover-bg: var(--text);
+    --bs-btn-active-color: var(--bg);
+    --bs-btn-active-bg: var(--text);
+}
+
+button:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+@media (max-width: 767px) {
+    .categories {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .category {
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+    }
+}
